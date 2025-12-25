@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="TodoMauiApp" mvid="3933fb37326543fb98758497af543dcd">
+  <java-to-managed>
+    <entry java-name="crc64a86ec6d0049b7996/MainActivity" managed-name="TodoMauiApp.MainActivity, TodoMauiApp" managed-type-token-id="33554456" />
+    <entry java-name="crc64a86ec6d0049b7996/MainApplication" managed-name="TodoMauiApp.MainApplication, TodoMauiApp" managed-type-token-id="33554457" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc64a86ec6d0049b7996/MainActivity" managed-name="TodoMauiApp.MainActivity, TodoMauiApp" managed-type-token-id="33554456" />
+    <entry java-name="crc64a86ec6d0049b7996/MainApplication" managed-name="TodoMauiApp.MainApplication, TodoMauiApp" managed-type-token-id="33554457" />
+  </managed-to-java>
+</api>

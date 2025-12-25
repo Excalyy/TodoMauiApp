@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.TextInputLayout;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:pageModel="clr-namespace:TodoMauiApp.PageModels"
+             xmlns:models="clr-namespace:TodoMauiApp.Models"
+             x:DataType="pageModel:TaskDetailPageModel"
+             x:Class="TodoMauiApp.Pages.TaskDetailPage"
+             Title="Задача">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Text="Удалить"
+            Command="{Binding DeleteCommand}"
+            Order="Primary"
+            Priority="0"
+            IconImageSource="{StaticResource IconDelete}"
+            SemanticProperties.Description="Удалить задачу" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Spacing="{StaticResource LayoutSpacing}" Padding="{StaticResource LayoutPadding}">
+
+                <!-- Заголовок -->
+                <sf:SfTextInputLayout Hint="Заголовок задачи">
+                    <Entry Text="{Binding Title}"
+                           Placeholder="Введите заголовок"
+                           SemanticProperties.Description="Заголовок задачи" />
+                </sf:SfTextInputLayout>
+
+                <!-- Описание (новое для варианта 3) -->
+                <sf:SfTextInputLayout Hint="Описание">
+                    <Editor Text="{Binding Description}"
+                            Placeholder="Введите описание задачи"
+                            HeightRequest="120"
+                            AutoSize="TextChanges"
+                            SemanticProperties.Description="Описание задачи" />
+                </sf:SfTextInputLayout>
+
+                <!-- Приоритет (новое — Picker для варианта 3) -->
+                <sf:SfTextInputLayout Hint="Приоритет">
+                    <Picker SelectedItem="{Binding Priority}"
+                            Title="Выберите приоритет">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Low</x:String>
+                                <x:String>Medium</x:String>
+                                <x:String>High</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </sf:SfTextInputLayout>
+
+                <!-- Выполнена -->
+                <sf:SfTextInputLayout Hint="Выполнена">
+                    <CheckBox HorizontalOptions="End"
+                              IsChecked="{Binding IsCompleted}"
+                              SemanticProperties.Description="Выполнена"
+                              SemanticProperties.Hint="Отметьте, если задача выполнена" />
+                </sf:SfTextInputLayout>
+
+                <!-- Проект (оставляем как есть) -->
+                <sf:SfTextInputLayout
+                    IsVisible="{Binding IsExistingProject}"
+                    Hint="Проект">
+                    <Picker ItemsSource="{Binding Projects}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=models:Project}"
+                            SelectedItem="{Binding Project}"
+                            SelectedIndex="{Binding SelectedProjectIndex}" />
+                </sf:SfTextInputLayout>
+
+                <!-- Кнопка сохранения -->
+                <Button Text="Сохранить"
+                        Command="{Binding SaveCommand}"
+                        MinimumHeightRequest="{OnIdiom 44, Desktop=60}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
